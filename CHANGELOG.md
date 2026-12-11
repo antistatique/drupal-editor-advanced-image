@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci: run Upgrade Status on Drupal 11.4
 - docs(gitlab-ci): refresh outdated Drupal versions in comments
 - ci(gitlab-ci): strip the PHPUnit attributes for phpstan on previous major
+- ci: test Drupal 11.5 as a stable version
+- build(docker): use Drupal 11.5 as default base image
+- ci: run Upgrade Status on Drupal 11.5
+- ci(gitlab): always run the next minor Drupal version
+- docs(gitlab-ci): refresh outdated Drupal versions in comments
 
 ### Removed
 - ci: remove PhpDeprecationDetector (phpdd) job, tool and docs
@@ -23,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - fix(ci): use the PHPMD 3 `analyze` command
 - fix(phpcs): remove the stray `>` after the exclude patterns
+- test: compare the allowed HTML tags regardless of their order
 
 ## [3.1.5] - 2026-09-17
 ### Added

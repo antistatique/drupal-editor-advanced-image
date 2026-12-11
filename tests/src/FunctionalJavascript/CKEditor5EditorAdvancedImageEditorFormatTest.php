@@ -180,7 +180,7 @@ class CKEditor5EditorAdvancedImageEditorFormatTest extends WebDriverTestBase {
     $page = $this->getSession()->getPage();
 
     $allowed_html_field = $assert_session->fieldExists('filters[filter_html][settings][allowed_html]');
-    $this->assertSame('<p> <br> <strong> <em> <a href>', $allowed_html_field->getValue());
+    $this->assertAllowedHtml('<p> <br> <strong> <em> <a href>', $allowed_html_field->getValue());
 
     // Enable the image toolbar item.
     // Enabling image uploads adds <img> with several attributes allowed.
@@ -194,7 +194,7 @@ class CKEditor5EditorAdvancedImageEditorFormatTest extends WebDriverTestBase {
     $this->assertNotEmpty($assert_session->waitForElement('css', '.ckeditor5-toolbar-active .ckeditor5-toolbar-item-drupalInsertImage'));
 
     // The image insert plugin is enabled and inserting <img> is allowed.
-    $this->assertEquals($this->allowedElements . ' <img src alt height width class>', $allowed_html_field->getValue());
+    $this->assertAllowedHtml($this->allowedElements . ' <img src alt height width class>', $allowed_html_field->getValue());
 
     $page->clickLink('Image');
     $assert_session->waitForText('Enable image uploads');
@@ -214,7 +214,7 @@ class CKEditor5EditorAdvancedImageEditorFormatTest extends WebDriverTestBase {
     $this->assertFalse($page->hasCheckedField('ID (id)'));
 
     // The image insert plugin is enabled and inserting <img> is allowed.
-    $this->assertSame('<br> <p> <strong> <em> <a href> <img src alt height width data-entity-uuid data-entity-type class>', $allowed_html_field->getValue());
+    $this->assertAllowedHtml('<br> <p> <strong> <em> <a href> <img src alt height width data-entity-uuid data-entity-type class>', $allowed_html_field->getValue());
   }
 
   /**
@@ -266,9 +266,39 @@ class CKEditor5EditorAdvancedImageEditorFormatTest extends WebDriverTestBase {
     $this->assertTrue($page->hasCheckedField('CSS classes (class)'));
     $this->assertTrue($page->hasCheckedField('Title (title)'));
     $allowed_html_field = $assert_session->fieldExists('filters[filter_html][settings][allowed_html]');
-    $this->assertSame('<br> <p> <strong> <em> <a href> <img src alt height width data-entity-uuid data-entity-type title class>', $allowed_html_field->getValue());
+    $this->assertAllowedHtml('<br> <p> <strong> <em> <a href> <img src alt height width data-entity-uuid data-entity-type title class>', $allowed_html_field->getValue());
     $default_class = $assert_session->fieldExists('editor[settings][plugins][editor_advanced_image_image][default_class]');
     $this->assertSame('img-responsive', $default_class->getValue());
+  }
+
+  /**
+   * Asserts the allowed HTML tags, regardless of their order.
+   *
+   * Since Drupal 11.5, the allowed HTML tags are sorted alphabetically.
+   *
+   * @param string $expected
+   *   The expected allowed HTML tags.
+   * @param string $actual
+   *   The actual allowed HTML tags.
+   */
+  protected function assertAllowedHtml(string $expected, string $actual): void {
+    $this->assertSame($this->sortAllowedHtml($expected), $this->sortAllowedHtml($actual));
+  }
+
+  /**
+   * Splits the allowed HTML tags into a sorted list of tags.
+   *
+   * @param string $allowed_html
+   *   The allowed HTML tags, eg. "<p> <a href>".
+   *
+   * @return string[]
+   *   The sorted list of tags, attributes included.
+   */
+  protected function sortAllowedHtml(string $allowed_html): array {
+    preg_match_all('/<[^>]+>/', $allowed_html, $matches);
+    $tags = $matches[0];
+    sort($tags);
+    return $tags;
   }
 
 }

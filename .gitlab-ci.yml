@@ -31,10 +31,13 @@ include:
 variables:
   # Opt in to testing current minor against max supported PHP version (8.5).
   OPT_IN_TEST_MAX_PHP: '1'
-  # Opt out of testing previous minor (Drupal 11.3.x).
+  # Opt out of testing previous minor (Drupal 11.4.x).
   OPT_IN_TEST_PREVIOUS_MINOR: '0'
-  # Opt in to testing next minor (Drupal 11.5.x-dev).
+  # Opt in to testing next minor (Drupal 11.6.x-dev).
   OPT_IN_TEST_NEXT_MINOR: '1'
+  # Run the next minor automatically on every pipeline (push, MR & schedule),
+  # not only on demand.
+  _AUTORUN_NEXT_MINOR: 'all'
   # The 3.x branch of the module requires Drupal 10.5 minimum.
   CORE_PREVIOUS_PHP_MIN: '8.3'
   # Opt in to testing $CORE_MAJOR_DEVELOPMENT (Drupal 12, main-dev).

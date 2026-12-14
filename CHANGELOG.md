@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- ci: use the upgrade-status:analyze command name
+
 ## [3.1.6] - 2026-12-14
 ### Added
 - feat: declare Drupal 12 compatibility in `core_version_requirement`

@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [3.1.6] - 2026-12-14
 ### Added
 - feat: declare Drupal 12 compatibility in `core_version_requirement`
 - build(deps): allow drupal/coder ^9
@@ -196,7 +198,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - First draft.
 
-[Unreleased]: https://github.com/antistatique/drupal-editor-advanced-image/compare/3.1.5...HEAD
+[Unreleased]: https://github.com/antistatique/drupal-editor-advanced-image/compare/3.1.6...HEAD
+[3.1.6]: https://github.com/antistatique/drupal-editor-advanced-image/compare/3.1.5...3.1.6
 [3.1.5]: https://github.com/antistatique/drupal-editor-advanced-image/compare/3.1.4...3.1.5
 [3.1.4]: https://github.com/antistatique/drupal-editor-advanced-image/compare/3.1.3...3.1.4
 [3.1.3]: https://github.com/antistatique/drupal-editor-advanced-image/compare/3.1.2...3.1.3
